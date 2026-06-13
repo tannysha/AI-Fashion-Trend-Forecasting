@@ -1,8 +1,3 @@
-# fashion_ai_project.py
-# AI 2010 Final Project: U.S.-Focused Fashion Retail Analysis
-# This script analyzes only real files in your data folder.
-# It does NOT create fake rows, fake scores, fake trends, or fake results.
-
 from pathlib import Path
 from collections import Counter
 import re
@@ -12,18 +7,8 @@ import json
 import pandas as pd
 import matplotlib.pyplot as plt
 
-
-# ============================================================
-# Folder paths
-# ============================================================
-
 INPUT_DIR = Path("data")
 OUTPUT_DIR = Path("outputs")
-
-
-# ============================================================
-# Setup and helper functions
-# ============================================================
 
 def make_output_folder():
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -255,10 +240,6 @@ def calculate_top_concentration(counts):
     }
 
 
-# ============================================================
-# Dataset 1: images.csv
-# ============================================================
-
 def analyze_images_csv():
     """
     Handles the alexeygrigorev clothing dataset images.csv.
@@ -276,8 +257,6 @@ def analyze_images_csv():
 
     if df.empty:
         return None
-
-    # Rename image column if needed.
     if "image" in df.columns and "image_id" not in df.columns:
         df = df.rename(columns={"image": "image_id"})
 
@@ -339,10 +318,6 @@ def analyze_images_csv():
     }
 
 
-# ============================================================
-# Dataset 2: googleClothingDataset.csv
-# ============================================================
-
 def analyze_google_clothing_dataset():
     """
     Flexible analysis for googleClothingDataset.csv.
@@ -391,7 +366,6 @@ def analyze_google_clothing_dataset():
         if not counts.empty:
             results["analyzed_columns"].append(col)
 
-    # Also analyze the first few text columns if no obvious category column exists.
     if not usable_category_columns:
         object_cols = df.select_dtypes(include=["object"]).columns.tolist()
 
@@ -409,11 +383,6 @@ def analyze_google_clothing_dataset():
                 results["analyzed_columns"].append(col)
 
     return results
-
-
-# ============================================================
-# Dataset 3: womens_clothing_reviews.csv
-# ============================================================
 
 def analyze_womens_clothing_reviews():
     """
@@ -443,7 +412,6 @@ def analyze_womens_clothing_reviews():
         "columns": len(df.columns)
     }
 
-    # Rating analysis
     if "rating" in df.columns:
         df["rating"] = pd.to_numeric(df["rating"], errors="coerce")
 
@@ -461,7 +429,6 @@ def analyze_womens_clothing_reviews():
 
         results["average_rating"] = round(df["rating"].mean(), 2)
 
-    # Recommendation analysis
     if "recommended_ind" in df.columns:
         recommendation_counts = df["recommended_ind"].value_counts().sort_index()
         recommendation_counts.to_csv(OUTPUT_DIR / "womens_recommendation_counts.csv", header=["count"])
@@ -479,7 +446,6 @@ def analyze_womens_clothing_reviews():
         if not valid_recs.empty:
             results["recommendation_rate_percentage"] = round(valid_recs.mean() * 100, 2)
 
-    # Department and class analysis
     if "department_name" in df.columns:
         department_counts = save_counts(
             df,
@@ -502,7 +468,6 @@ def analyze_womens_clothing_reviews():
         )
         results["unique_classes"] = df["class_name"].nunique()
 
-    # Average rating by class
     if "class_name" in df.columns and "rating" in df.columns:
         class_rating = (
             df.dropna(subset=["class_name", "rating"])
@@ -522,7 +487,6 @@ def analyze_womens_clothing_reviews():
             top_n=20
         )
 
-    # Age distribution
     if "age" in df.columns:
         df["age"] = pd.to_numeric(df["age"], errors="coerce")
 
@@ -537,7 +501,6 @@ def analyze_womens_clothing_reviews():
 
         results["average_age"] = round(df["age"].mean(), 2)
 
-    # Common review words
     if "review_text" in df.columns:
         word_counts = get_common_words(df["review_text"], top_n=30)
         word_counts.to_csv(OUTPUT_DIR / "womens_common_review_words.csv", header=["count"])
@@ -551,7 +514,6 @@ def analyze_womens_clothing_reviews():
             top_n=20
         )
 
-    # Optional simple AI/ML benchmark
     ml_results = run_recommendation_prediction_model(df)
 
     if ml_results is not None:
@@ -559,10 +521,6 @@ def analyze_womens_clothing_reviews():
 
     return results
 
-
-# ============================================================
-# Optional AI/ML benchmark for Women's Reviews
-# ============================================================
 
 def run_recommendation_prediction_model(df):
     """
@@ -666,10 +624,6 @@ def run_recommendation_prediction_model(df):
     }
 
 
-# ============================================================
-# Dataset 4: Rent the Runway
-# ============================================================
-
 def analyze_rent_the_runway():
     path = INPUT_DIR / "renttherunway_final_data.json.gz"
 
@@ -692,7 +646,6 @@ def analyze_rent_the_runway():
         "columns": len(df.columns)
     }
 
-    # Category analysis
     if "category" in df.columns:
         category_counts = save_counts(
             df,
@@ -724,7 +677,6 @@ def analyze_rent_the_runway():
         if total_fit:
             results["fit_issue_rate_percentage"] = round((non_fit_count / total_fit) * 100, 2)
 
-    # Rating analysis
     if "rating" in df.columns:
         df["rating"] = pd.to_numeric(df["rating"], errors="coerce")
 
@@ -742,7 +694,6 @@ def analyze_rent_the_runway():
 
         results["average_rating"] = round(df["rating"].mean(), 2)
 
-    # Average rating by category
     if "category" in df.columns and "rating" in df.columns:
         category_rating = (
             df.dropna(subset=["category", "rating"])
@@ -762,7 +713,6 @@ def analyze_rent_the_runway():
             top_n=20
         )
 
-    # Rented-for occasion
     if "rented_for" in df.columns:
         save_counts(
             df,
@@ -773,7 +723,6 @@ def analyze_rent_the_runway():
             top_n=15
         )
 
-    # Body type
     if "body_type" in df.columns:
         save_counts(
             df,
@@ -784,7 +733,6 @@ def analyze_rent_the_runway():
             top_n=15
         )
 
-    # Review text common words
     if "review_text" in df.columns:
         word_counts = get_common_words(df["review_text"], top_n=30)
         word_counts.to_csv(OUTPUT_DIR / "rtr_common_review_words.csv", header=["count"])
@@ -799,11 +747,6 @@ def analyze_rent_the_runway():
         )
 
     return results
-
-
-# ============================================================
-# Dataset 5: ModCloth
-# ============================================================
 
 def analyze_modcloth():
     path = INPUT_DIR / "modcloth_final_data.json.gz"
@@ -827,7 +770,6 @@ def analyze_modcloth():
         "columns": len(df.columns)
     }
 
-    # Category analysis
     if "category" in df.columns:
         category_counts = save_counts(
             df,
@@ -842,7 +784,6 @@ def analyze_modcloth():
         results["unique_categories"] = df["category"].nunique()
         results["top_3_category_percentage"] = benchmark.get("top_3_percentage")
 
-    # Fit analysis
     if "fit" in df.columns:
         fit_counts = save_counts(
             df,
@@ -859,7 +800,6 @@ def analyze_modcloth():
         if total_fit:
             results["fit_issue_rate_percentage"] = round((non_fit_count / total_fit) * 100, 2)
 
-    # Quality analysis
     if "quality" in df.columns:
         df["quality"] = pd.to_numeric(df["quality"], errors="coerce")
 
@@ -877,7 +817,6 @@ def analyze_modcloth():
 
         results["average_quality"] = round(df["quality"].mean(), 2)
 
-    # Length analysis
     if "length" in df.columns:
         save_counts(
         df,
@@ -888,7 +827,6 @@ def analyze_modcloth():
         top_n=10
     )
 
-    # Average quality by category
     if "category" in df.columns and "quality" in df.columns:
         category_quality = (
             df.dropna(subset=["category", "quality"])
@@ -908,7 +846,6 @@ def analyze_modcloth():
             top_n=20
         )
 
-    # Review text common words
     if "review_text" in df.columns:
         word_counts = get_common_words(df["review_text"], top_n=30)
         word_counts.to_csv(OUTPUT_DIR / "modcloth_common_review_words.csv", header=["count"])
@@ -924,10 +861,6 @@ def analyze_modcloth():
 
     return results
 
-
-# ============================================================
-# Cross-dataset comparison
-# ============================================================
 
 def build_cross_dataset_summary():
     """
@@ -1006,10 +939,6 @@ def build_cross_dataset_summary():
     }
 
 
-# ============================================================
-# Prompt input file for AI tools
-# ============================================================
-
 def create_prompt_input_summary(results):
     """
     Creates a clean text file that you can paste into ChatGPT, Claude,
@@ -1051,10 +980,6 @@ def create_prompt_input_summary(results):
 
     write_text_file("prompt_input_summary_for_llms.txt", lines)
 
-
-# ============================================================
-# Final markdown summary
-# ============================================================
 
 def write_project_summary(results):
     lines = []
@@ -1149,10 +1074,6 @@ def write_project_summary(results):
 
     write_text_file("project_results_summary.md", lines)
 
-
-# ============================================================
-# Main
-# ============================================================
 
 def main():
     print("Starting AI 2010 Final Project fashion analysis...")
