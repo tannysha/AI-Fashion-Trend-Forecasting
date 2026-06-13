@@ -1,0 +1,5 @@
+metric,value
+test_rows,5661.0
+baseline_accuracy,0.8189
+model_accuracy,0.8841
+accuracy_improvement,0.0652

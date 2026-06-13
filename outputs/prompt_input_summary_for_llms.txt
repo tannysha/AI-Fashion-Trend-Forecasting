@@ -1,0 +1,71 @@
+AI-Assisted Fashion Retail Analysis: Data Summary
+=================================================
+
+Instruction for AI model:
+Use only the dataset summary below. Do not invent data.
+If a conclusion is not supported, say it is not supported.
+
+Images Clothing Dataset
+-----------------------
+rows: 5403
+columns: 4
+unique_categories: 20
+top_category: T-Shirt
+top_category_count: 1011
+top_3_category_percentage: 44.46
+
+Google Clothing Pattern Dataset
+-------------------------------
+rows: 2749
+columns: 9
+analyzed_columns: ['class_name', 'url', 'scales']
+
+Women's Clothing Reviews
+------------------------
+rows: 23486
+columns: 11
+average_rating: 4.2
+recommendation_rate_percentage: 82.24
+unique_departments: 6
+unique_classes: 20
+average_age: 43.2
+ml_test_rows: 5661
+ml_baseline_accuracy: 0.8189
+ml_model_accuracy: 0.8841
+ml_accuracy_improvement: 0.0652
+
+Rent the Runway
+---------------
+rows: 192544
+columns: 15
+unique_categories: 68
+top_3_category_percentage: 81.32
+fit_issue_rate_percentage: 26.22
+average_rating: 9.09
+
+ModCloth
+--------
+rows: 82790
+columns: 18
+unique_categories: 7
+top_3_category_percentage: 73.08
+fit_issue_rate_percentage: 31.44
+average_quality: 3.95
+
+Cross-Dataset Category Support
+------------------------------
+terms_compared: 63
+datasets_used: 5
+multi_dataset_terms: 12
+
+Suggested 10 prompts for model comparison:
+1. Identify the strongest clothing category patterns supported by the data.
+2. Summarize the main customer fit issues shown in the datasets.
+3. Identify which categories appear most frequently across datasets.
+4. Explain what the rating and quality results suggest about customer satisfaction.
+5. Generate three business recommendations based only on the provided data.
+6. Identify limitations of the datasets and analysis.
+7. Compare Rent the Runway and ModCloth fit feedback patterns.
+8. Explain how review text could help a fashion retailer improve product descriptions.
+9. Decide which findings are strongest based on measurable evidence.
+10. Write a concise executive summary without adding unsupported claims.
